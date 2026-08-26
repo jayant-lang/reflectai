@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReflectAI Firebase Schema",
+  "description": "Schema definitions and access boundaries for ReflectAI - Personal Gemini Journal",
+  "entities": {
+    "UserProfile": {
+      "path": "/users/{userId}",
+      "description": "User profile, reflection preferences, and timestamps",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "reflectionGoal": { "type": "string" },
+        "journalTheme": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "Conversation": {
+      "path": "/users/{userId}/conversations/{conversationId}",
+      "description": "A reflection or journaling session",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "mood": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "messageCount": { "type": "number" },
+        "lastMessageSnippet": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "Message": {
+      "path": "/users/{userId}/conversations/{conversationId}/messages/{messageId}",
+      "description": "Individual turn in a reflection dialogue",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "wordCount": { "type": "number" }
+      }
+    },
+    "Summary": {
+      "path": "/users/{userId}/summaries/{summaryId}",
+      "description": "AI-generated structured synthesis of journal reflections",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "keyInsights": { "type": "array", "items": { "type": "string" } },
+        "importantTopics": { "type": "array", "items": { "type": "string" } },
+        "actionItems": { "type": "array", "items": { "type": "string" } },
+        "moodAnalysis": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    }
+  }
+}
